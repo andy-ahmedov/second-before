@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#062f30" />
+    <meta
+      name="description"
+      content="За секунду до. Расследуйте 18 страховых случаев в приморском отеле. Отмотайте время, измените одну деталь и спасите самое ценное."
+    />
+    <title>За секунду до · Страховой агент во времени</title>
+    <link rel="icon" href="watch.svg" type="image/svg+xml" />
+    <link rel="preload" href="art/7.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main id="home">
+      <div class="cover"></div>
+      <div class="dust"></div>
+      <div class="rim"></div>
+      <div class="corner">
+        <button
+          data-do="help"
+          class="round"
+          title="Как играть"
+          aria-label="Как играть"
+          data-icon="question"
+        ></button
+        ><button
+          data-do="settings"
+          class="round"
+          title="Настройки"
+          aria-label="Настройки"
+          data-icon="sound"
+        ></button>
+      </div>
+      <section class="title">
+        <div class="crest" aria-hidden="true"><i></i><img alt="" src="watch.svg" /><i></i></div>
+        <h1>
+          За секунду<span><i></i>до<i></i></span>
+        </h1>
+        <p class="subtitle">Страховой агент во времени</p>
+        <div class="buttons">
+          <button class="primary" data-do="start" id="start">Начать смену</button>
+          <button class="quiet" data-do="archive"><span data-icon="folder"></span>Архив дел</button>
+        </div>
+        <div id="progress"></div>
+      </section>
+    </main>
+    <main id="game" hidden>
+      <header>
+        <button
+          data-do="archive"
+          class="square"
+          title="Архив дел"
+          aria-label="Архив дел"
+          data-icon="folder"
+        ></button>
+        <div class="headings">
+          <span id="chapter"></span>
+          <h2 id="caseName"></h2>
+        </div>
+        <div class="loss" title="Первоначальный ущерб"><small>Было</small><b id="before"></b></div>
+        <div class="loss now" hidden><small>Стало</small><b id="now"></b></div>
+        <button
+          data-do="help"
+          class="square"
+          aria-label="Как играть"
+          title="Как играть"
+          data-icon="question"
+        ></button>
+        <button
+          data-do="settings"
+          class="square"
+          aria-label="Настройки"
+          title="Настройки"
+          data-icon="settings"
+        ></button>
+      </header>
+      <div id="desk">
+        <section id="viewer">
+          <div id="frame">
+            <canvas
+              width="1536"
+              height="864"
+              id="scene"
+              aria-label="Комната и предметы. Все доступные действия перечислены рядом с записью."
+            ></canvas>
+            <div class="lens">
+              <button
+                data-do="zoomOut"
+                aria-label="Уменьшить"
+                title="Уменьшить"
+                data-icon="minus"
+              ></button>
+              <button
+                data-do="zoomIn"
+                aria-label="Увеличить"
+                title="Увеличить"
+                data-icon="plus"
+              ></button>
+              <button
+                data-do="zoomFit"
+                aria-label="Вся комната"
+                title="Вся комната"
+                data-icon="fit"
+              ></button>
+            </div>
+            <span id="label"></span>
+            <div id="loading" hidden>Проявляем плёнку…</div>
+          </div>
+          <div id="transport">
+            <div id="ruler">
+              <div id="track"><div id="marks"></div></div>
+              <input id="seek" type="range" min="0" max="360" value="0" aria-label="Момент записи" />
+            </div>
+            <div class="controls">
+              <button
+                data-do="rewind"
+                class="plain"
+                aria-label="В начало"
+                title="В начало [Home]"
+                data-icon="rewind"
+              ></button>
+              <button
+                data-do="stepBack"
+                class="plain step"
+                aria-label="Кадр назад"
+                title="Кадр назад [←]"
+                data-icon="back"
+              ></button>
+              <button
+                data-do="play"
+                class="primary"
+                id="play"
+                aria-label="Смотреть"
+                data-icon="play"
+              ></button>
+              <button
+                data-do="step"
+                class="plain step"
+                aria-label="Кадр вперёд"
+                title="Кадр вперёд [→]"
+                data-icon="forward"
+              ></button>
+              <button
+                data-do="end"
+                class="plain"
+                aria-label="В конец"
+                title="В конец [End]"
+                data-icon="end"
+              ></button>
+              <output id="time" for="seek"></output>
+              <button data-do="speed" class="quiet" id="speed" title="Скорость воспроизведения">
+                1×
+              </button>
+              <button
+                data-do="pins"
+                class="quiet"
+                id="pins"
+                title="Показать предметы"
+                aria-label="Показать предметы"
+                data-icon="eye"
+              ></button>
+            </div>
+          </div>
+        </section>
+        <aside id="panel" aria-label="Материалы дела"></aside>
+      </div>
+    </main>
+    <dialog id="modal"></dialog>
+    <div id="notice" role="status" hidden></div>
+    <noscript>Для игры включите JavaScript в браузере.</noscript>
+  </body>
+</html>
